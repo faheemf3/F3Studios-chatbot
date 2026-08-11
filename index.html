@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>F3Studios</title>
+
+  <!-- Premium font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating ambient color blobs (Gemini-style soft glow background) -->
+  <div class="ambient-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-wrap" id="logo-wrap">
+          <div class="logo-icon-box" id="logo-icon-box">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg" id="logo-svg">
+              <defs>
+                <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" style="stop-color:var(--robo-skin-a)"/>
+                  <stop offset="100%" style="stop-color:var(--robo-skin-b)"/>
+                </linearGradient>
+              </defs>
+              <line x1="50" y1="8" x2="50" y2="18" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="6" r="5" fill="#8b5cf6"/>
+              <rect x="10" y="38" width="10" height="22" rx="5" fill="#60a5fa"/>
+              <rect x="80" y="38" width="10" height="22" rx="5" fill="#60a5fa"/>
+              <rect x="18" y="18" width="64" height="58" rx="26" fill="url(#headGrad)" stroke="#d9d0ff" stroke-width="2"/>
+              <circle class="robo-eye" cx="38" cy="47" r="9" fill="#1e1b2e"/>
+              <circle class="robo-eye" cx="62" cy="47" r="9" fill="#1e1b2e"/>
+              <circle cx="38" cy="47" r="4" style="fill:var(--robo-eye-color)"/>
+              <circle cx="62" cy="47" r="4" style="fill:var(--robo-eye-color)"/>
+              <path d="M40 62 Q50 70 60 62" stroke="#1e1b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">F3-Studios</span>
+        </div>
+
+        <div class="level-widget" id="level-widget">
+          <div class="level-widget-top">
+            <span id="level-badge">⭐ Lv 1</span>
+            <span id="tp-badge">🪙 0 TP</span>
+          </div>
+          <div class="xp-bar-track"><div class="xp-bar-fill" id="xp-bar-fill"></div></div>
+        </div>
+
+        <button id="new-chat-btn" class="new-chat-btn">
+          <span class="plus-icon">+</span> New Chat
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Recent Chats</div>
+        <div id="chat-list" class="chat-list"><!-- populated by JS --></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button id="store-btn" class="sidebar-btn">
+          <span class="sidebar-btn-icon">🛍️</span> Store
+        </button>
+        <button id="memory-btn" class="sidebar-btn">
+          <span class="sidebar-btn-icon">🧠</span> Memory
+        </button>
+        <button id="settings-btn" class="sidebar-btn">
+          <span class="sidebar-btn-icon">⚙️</span> Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- ===================== MAIN CHAT AREA ===================== -->
+    <main class="main-chat">
+
+      <!-- Mobile top bar -->
+      <div class="mobile-topbar">
+        <button id="menu-toggle" class="icon-btn" title="Menu">☰</button>
+        <span class="mobile-title">F3Studios</span>
+        <button id="mobile-new-chat" class="icon-btn" title="New chat">+</button>
+      </div>
+
+      <div id="chat-window" class="chat-window">
+        <div id="welcome-mascot" class="welcome-mascot">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" class="mascot-svg" id="mascot-svg">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color:var(--robo-skin-a)"/>
+                <stop offset="100%" style="stop-color:var(--robo-skin-b)"/>
+              </linearGradient>
+            </defs>
+            <g class="mascot-antenna">
+              <line x1="100" y1="10" x2="100" y2="30" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="100" cy="8" r="8" fill="#8b5cf6"/>
+            </g>
+            <rect x="18" y="60" width="16" height="36" rx="8" fill="#60a5fa"/>
+            <rect x="166" y="60" width="16" height="36" rx="8" fill="#60a5fa"/>
+            <rect x="35" y="32" width="130" height="100" rx="42" fill="url(#bodyGrad)" stroke="#d9d0ff" stroke-width="3"/>
+            <g id="mascot-eye-left">
+              <circle cx="75" cy="82" r="16" fill="#1e1b2e"/>
+              <circle id="mascot-pupil-left" class="mascot-pupil" cx="75" cy="82" r="7" style="fill:var(--robo-eye-color)"/>
+            </g>
+            <g id="mascot-eye-right">
+              <circle cx="125" cy="82" r="16" fill="#1e1b2e"/>
+              <circle id="mascot-pupil-right" class="mascot-pupil" cx="125" cy="82" r="7" style="fill:var(--robo-eye-color)"/>
+            </g>
+            <path d="M78 108 Q100 122 122 108" stroke="#1e1b2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="60" y="140" width="80" height="60" rx="20" fill="url(#bodyGrad)" stroke="#d9d0ff" stroke-width="3"/>
+            <circle cx="100" cy="165" r="10" fill="#8b5cf6" opacity="0.85"/>
+          </svg>
+          <h2 class="mascot-title">Hi, I'm F3 Your Assistant</h2>
+          <p class="mascot-text">Ask me anything to get started.</p>
+        </div>
+      </div>
+
+      <!-- ===================== OFFLINE MINI-GAME ===================== -->
+      <div id="offline-game" class="offline-game hidden">
+        <div class="offline-game-header">
+          <span class="offline-badge">📡 You're offline — dodge some traffic while we reconnect</span>
+          <span id="offline-score">Score: 0</span>
+        </div>
+        <div class="game-canvas-wrap">
+          <canvas id="offline-canvas" width="320" height="440"></canvas>
+          <div id="game-toast-layer" class="game-toast-layer"></div>
+          <div id="offline-gameover" class="offline-gameover hidden">
+            <p class="gameover-title">💥 CRASHED</p>
+            <div id="gameover-stats" class="gameover-stats"></div>
+            <button id="offline-restart-btn">🔄 Restart</button>
+          </div>
+        </div>
+        <div class="offline-controls">
+          <button id="lane-left-btn" class="lane-btn">◀</button>
+          <button id="lane-right-btn" class="lane-btn">▶</button>
+        </div>
+        <p class="offline-hint">Arrow keys or the buttons move your car. Your message will send automatically the moment you're back online.</p>
+      </div>
+
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <span class="thinking-icon">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.1 3.7 2 4.7.5.6.9 1.1.9 1.8v.5h6.2v-.5c0-.7.4-1.2.9-1.8.9-1 2-2.5 2-4.7a6 6 0 0 0-6-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10 19h4M10.5 21.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="thinking-text">Thinking</span>
+      </div>
+
+      <div class="input-area-wrap">
+        <div class="input-glow-border">
+          <div class="input-inner">
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Message F3..."
+              autocomplete="off"
+            />
+            <button id="mic-btn" type="button" title="Voice input" aria-label="Start voice input">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 11a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button id="send-btn" title="Send">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 12L20 4L14 20L11 13L4 12Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="disclaimer">F3 can make mistakes. Check important info.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== SETTINGS MODAL ===================== -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" id="close-settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Dark Mode</div>
+            <div class="setting-desc">Switch to a darker color scheme</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Memory</div>
+            <div class="setting-desc">Let F3 use saved memory in replies</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="memory-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row setting-row-column">
+          <div>
+            <div class="setting-title">Theme</div>
+            <div class="setting-desc">Changes colors, message bubbles, and the whole background</div>
+          </div>
+          <div id="theme-swatch-row" class="theme-swatch-row"><!-- populated by JS --></div>
+        </div>
+
+        <button id="clear-all-btn" class="danger-btn">Clear All Chats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MEMORY MODAL ===================== -->
+  <div id="memory-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Memory</h2>
+        <button class="modal-close" id="close-memory">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="memory-hint">F3 will remember these details in every chat.</p>
+        <div id="memory-list" class="memory-list"></div>
+        <div class="memory-add-row">
+          <input id="memory-input" placeholder="e.g. My name is F3, I prefer short answers..." />
+          <button id="add-memory-btn">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STORE MODAL ===================== -->
+  <div id="store-modal" class="modal-overlay hidden">
+    <div class="modal store-modal">
+      <div class="modal-header">
+        <h2>🛍️ Robot Store</h2>
+        <button class="modal-close" id="close-store">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="memory-hint">Spend TP to unlock new looks (skins) for your F3 robot. Earn TP by chatting, leveling up, and playing Traffic Rush.</p>
+        <div class="store-tp-row">🪙 <span id="store-tp-balance">0</span> TP available</div>
+        <div id="store-grid" class="store-grid"><!-- populated by JS --></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Markdown rendering libraries (so replies look like ChatGPT/Claude, not raw text) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
